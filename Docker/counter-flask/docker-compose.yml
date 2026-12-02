@@ -1,30 +1,42 @@
-version: '3.8'
 
 services:
   web:
-    image: counter-flask-web  # Use the most recent Flask app image
+    build: .
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
     expose:
       - "5002"
     depends_on:
-      - redis
+     redis:
+       condition: service_healthy
     networks:
       - my_network
 
   nginx:
-    image: nginx:latest
+    image: nginx:alpine
     ports:
-      - "5001:5002"  # Map port 5001 on the host to port 5002 on the container
+      - "5002:80"  # Map port 5001 on the host to port 5002 on the container
     volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf  # Ensure you have your nginx.conf file in the same directory
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro  # Ensure you have your nginx.conf file in the same directory
+    depends_on:
+      - web
     networks:
       - my_network
 
   redis:
-    image: redis:alpine
-    networks:
+      image: redis:alpine
+      command: redis-server --appendonly yes
+      volumes:
+      - redis_data:/data
+      healthcheck:
+       test: ["CMD", "redis-cli", "ping"]
+       interval: 5s
+       timeout: 3s
+       retries: 5
+    
+      networks:
       - my_network
-    volumes:
-      - redis_data:/data  # Add this line to persist Redis data
 
 networks:
   my_network:
