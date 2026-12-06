@@ -1,0 +1,10 @@
+# Provider plugins downloaded by terraform init
+.terraform/
+
+# State files: they can contain secrets and IPs
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
