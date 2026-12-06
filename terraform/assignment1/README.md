@@ -2,7 +2,8 @@
 
 Deploys a complete WordPress stack on AWS using Terraform, with networking, security and server bootstrapping all defined as code.
 
-[IMG 07-live-site]
+[IMG 07-live-site]<img width="1218" height="391" alt="aws-configure" src="https://github.com/user-attachments/assets/4fdb0cf9-4d8b-4eab-9002-baa7b2b6597e" />
+
 
 ## Architecture
 - Custom VPC with a public subnet, internet gateway and route table
