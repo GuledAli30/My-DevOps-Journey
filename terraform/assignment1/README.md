@@ -2,7 +2,8 @@
 
 Deploys a complete WordPress stack on AWS using Terraform, with networking, security and server bootstrapping all defined as code.
 
-[IMG 07-live-site]
+[live Site] <img width="1913" height="1036" alt="wp-visit site" src="https://github.com/user-attachments/assets/7ad9e255-0c09-4c9c-ae25-c062b3ef91bb" />
+
 
 
 ## Architecture
@@ -29,9 +30,11 @@ Deploys a complete WordPress stack on AWS using Terraform, with networking, secu
 
 ## Screenshots
 ### AWS CLI configured
-[IMG 01-aws-cli]
+[aws-cli] <img width="1218" height="391" alt="aws-configure" src="https://github.com/user-attachments/assets/02fcf2b3-703e-41a6-9f4d-cf374f20a07c" />
+
 ### Init and validate
-[IMG 02-init-validate]
+[init-validate] <img width="1221" height="396" alt="terraform-init   validate" src="https://github.com/user-attachments/assets/eff055a9-48f4-403e-a7dc-9ff01aa88cf0" />
+
 ### Plan
 [IMG 03-plan]
 ### Apply and outputs
